@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProConnect - Project Presentation</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --background: #0f172a;
+            --text: #f8fafc;
+            --glass: rgba(30, 41, 59, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
+        }
+
+        .slide-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 80%;
+            max-width: 1000px;
+            padding: 4rem;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active { display: block; }
+
+        h1 { font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary); }
+        h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--secondary); }
+        p { font-size: 1.4rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 1.5rem; }
+        ul { text-align: left; display: inline-block; font-size: 1.3rem; line-height: 1.8; color: #cbd5e1; }
+        li { margin-bottom: 0.5rem; }
+
+        .controls {
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+        button:disabled { background: #475569; cursor: not-allowed; }
+
+        .slide-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1>ProConnect</h1>
+            <h3>Connecting Talent with Opportunity</h3>
+            <p>A modern, full-stack web application designed to bridge the gap between service seekers and professionals.</p>
+            <p style="margin-top: 3rem; font-size: 1rem; color: #94a3b8;">Presented by: Dhanush Reddy</p>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h2>The Problem</h2>
+            <p>In today's gig economy, finding reliable professionals is fragmented and chaotic.</p>
+            <ul style="list-style-type: none;">
+                <li>❌ <strong>Lack of Trust:</strong> Hard to verify professional credentials.</li>
+                <li>❌ <strong>Disorganized:</strong> Managing multiple hires across different platforms.</li>
+                <li>❌ <strong>Poor UX:</strong> Existing platforms are clunky and outdated.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h2>The Solution: ProConnect</h2>
+            <p>A unified, premium platform that streamlines the hiring process.</p>
+            <div style="display: flex; justify-content: space-around; margin-top: 2rem;">
+                <div>
+                    <h3>For Users</h3>
+                    <p>Find & hire verified pros instantly.</p>
+                </div>
+                <div>
+                    <h3>For Professionals</h3>
+                    <p>Showcase skills & manage jobs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h2>Key Features</h2>
+            <ul>
+                <li>✨ <strong>Role-Based Dashboards:</strong> Custom views for Admin, User, Professional, and Support.</li>
+                <li>🔍 <strong>Smart Search:</strong> Filter professionals by role, location, and rating.</li>
+                <li>💼 <strong>Job Board:</strong> Professionals can browse and apply for open positions.</li>
+                <li>🛡️ <strong>Verified Profiles:</strong> Trust signals like identity and payment verification.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h2>Technology Stack</h2>
+            <p>Built with modern, scalable technologies.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: left;">
+                <div>
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>React.js (Vite)</li>
+                        <li>React Router DOM</li>
+                        <li>Lucide React Icons</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Styling & UI</h3>
+                    <ul>
+                        <li>Vanilla CSS 3</li>
+                        <li>Glassmorphism Design</li>
+                        <li>CSS Variables & Animations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h2>User Flow</h2>
+            <p>A seamless experience from start to finish.</p>
+            <ol style="text-align: left; display: inline-block; font-size: 1.3rem; line-height: 1.8; color: #cbd5e1;">
+                <li><strong>Login:</strong> Select role (User/Professional).</li>
+                <li><strong>Discovery:</strong> Search for professionals or jobs.</li>
+                <li><strong>Evaluation:</strong> View detailed profiles and ratings.</li>
+                <li><strong>Action:</strong> "Hire Now" or "Apply" with one click.</li>
+                <li><strong>Management:</strong> Track status in the Dashboard.</li>
+            </ol>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2>Future Enhancements</h2>
+            <ul>
+                <li>🚀 <strong>Real-time Chat:</strong> Integrated messaging system.</li>
+                <li>💳 <strong>Payment Gateway:</strong> Secure escrow payments.</li>
+                <li>📱 <strong>Mobile App:</strong> React Native implementation.</li>
+                <li>🤖 <strong>AI Matching:</strong> Smart recommendations for jobs.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h1>Thank You!</h1>
+            <p>Ready to revolutionize the professional services market.</p>
+            <p style="margin-top: 2rem; color: var(--primary);">Questions?</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+        <span id="slideIndicator" style="align-self: center; color: #94a3b8;">1 / 8</span>
+        <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicator = document.getElementById('slideIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+
+            slides[currentSlide].classList.add('active');
+            updateButtons();
+        }
+
+        updateButtons();
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
